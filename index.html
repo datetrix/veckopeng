@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veckopeng för barnen</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <main class="app">
+        <header class="app__header">
+            <h1>Veckopeng</h1>
+            <p>Håll koll på barnens veckopengar, registrera insättningar och utgifter och se historiken.</p>
+        </header>
+
+        <section class="balances" aria-label="Barnens saldon">
+            <article class="child-card" data-child-id="child1">
+                <label class="child-card__label" for="name-child1">Namn</label>
+                <input class="child-card__name" id="name-child1" name="name-child1" type="text" maxlength="30" autocomplete="off">
+                <div class="child-card__balance" aria-live="polite">
+                    <span class="child-card__balance-label">Saldo:</span>
+                    <span class="child-card__balance-value" data-role="balance">0 kr</span>
+                </div>
+            </article>
+
+            <article class="child-card" data-child-id="child2">
+                <label class="child-card__label" for="name-child2">Namn</label>
+                <input class="child-card__name" id="name-child2" name="name-child2" type="text" maxlength="30" autocomplete="off">
+                <div class="child-card__balance" aria-live="polite">
+                    <span class="child-card__balance-label">Saldo:</span>
+                    <span class="child-card__balance-value" data-role="balance">0 kr</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="transaction" aria-label="Ny transaktion">
+            <h2>Lägg till transaktion</h2>
+            <form id="transaction-form">
+                <div class="form-row">
+                    <label for="child-select">Barn</label>
+                    <select id="child-select" name="child" required>
+                        <option value="child1"></option>
+                        <option value="child2"></option>
+                    </select>
+                </div>
+                <fieldset class="form-row">
+                    <legend>Typ</legend>
+                    <label><input type="radio" name="type" value="deposit" checked> Insättning</label>
+                    <label><input type="radio" name="type" value="expense"> Utgift</label>
+                </fieldset>
+                <div class="form-row">
+                    <label for="amount">Belopp (kr)</label>
+                    <input id="amount" name="amount" type="number" min="0" step="0.5" required>
+                </div>
+                <div class="form-row">
+                    <label for="description">Beskrivning</label>
+                    <input id="description" name="description" type="text" maxlength="60" placeholder="t.ex. Lördagsgodis" required>
+                </div>
+                <button type="submit" class="button">Spara transaktion</button>
+            </form>
+            <p class="transaction__info">Alla uppgifter sparas i webbläsaren så att de finns kvar nästa gång.</p>
+        </section>
+
+        <section class="history" aria-label="Historik">
+            <header class="history__header">
+                <h2>Historik</h2>
+                <button id="clear-data" class="button button--danger" type="button">Rensa alla data</button>
+            </header>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Datum</th>
+                        <th>Barn</th>
+                        <th>Typ</th>
+                        <th>Belopp</th>
+                        <th>Beskrivning</th>
+                        <th>Saldo efter</th>
+                    </tr>
+                </thead>
+                <tbody id="history-body">
+                    <tr class="history__empty">
+                        <td colspan="6">Ingen historik ännu.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <template id="history-row-template">
+        <tr>
+            <td data-role="date"></td>
+            <td data-role="child"></td>
+            <td data-role="type"></td>
+            <td data-role="amount"></td>
+            <td data-role="description"></td>
+            <td data-role="balance"></td>
+        </tr>
+    </template>
+
+    <dialog id="confirm-dialog">
+        <form method="dialog" class="dialog">
+            <p>Är du säker på att du vill rensa alla sparade uppgifter?</p>
+            <menu class="dialog__actions">
+                <button value="cancel" class="button">Avbryt</button>
+                <button value="confirm" class="button button--danger">Rensa</button>
+            </menu>
+        </form>
+    </dialog>
+
+    <script src="assets/app.js" type="module"></script>
+</body>
+</html>
